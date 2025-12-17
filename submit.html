@@ -1,0 +1,29 @@
+<form id="requestForm">
+  <input type="text" id="name" placeholder="Full Name" required>
+  <input type="email" id="email" placeholder="Email Address" required>
+  <input type="text" id="church" placeholder="Church / Ministry Name">
+  <textarea id="need" placeholder="Describe your need"></textarea>
+  <button class="btn">Submit Request</button>
+</form>
+
+<p id="msg" style="color:green;"></p>
+
+<script>
+document.getElementById("requestForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const data = {
+    name: name.value,
+    email: email.value,
+    church: church.value,
+    need: need.value
+  };
+
+  let requests = JSON.parse(localStorage.getItem("requests")) || [];
+  requests.push(data);
+  localStorage.setItem("requests", JSON.stringify(requests));
+
+  document.getElementById("msg").innerText = "Request submitted successfully!";
+  this.reset();
+});
+</script>

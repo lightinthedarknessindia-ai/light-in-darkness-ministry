@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("admin") !== "true"){
+  alert("Admins only!");
+  window.location.href = "login.html";
+}
+</script>
+
+<header>
+  <div class="logo">✝️ Admin Dashboard</div>
+  <nav>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<section class="section">
+  <h1>Welcome Admin</h1>
+  <p>Manage requests, submissions, and events.</p>
+</section>
+
+<section class="section highlight">
+  <h2>Pastor Requests</h2>
+  <div id="requests"></div>
+</section>
+
+<section class="section highlight">
+  <h2>Manage Events</h2>
+  <button class="btn" onclick="addEvent()">Add Event</button>
+  <ul id="events"></ul>
+</section>
+
+<script>
+function logout(){
+  localStorage.removeItem("admin");
+  window.location.href = "login.html";
+}
+
+let requests = JSON.parse(localStorage.getItem("requests")) || [];
+
+const events = [
+  "Pastors Meeting - Jan 25",
+  "Outreach Program - Feb 10"
+];
+
+function load(){
+  const box = document.getElementById("requests");
+  box.innerHTML = "";
+
+  if(requests.length === 0){
+    box.innerHTML = "<p>No requests yet.</p>";
+    return;
+  }
+
+  requests.forEach((r,i)=>{
+    box.innerHTML += `
+      <div style="border-bottom:1px solid #ccc; padding:10px">
+        <strong>${r.name}</strong> (${r.email})<br>
+        <em>${r.church}</em><br>
+        ${r.need}<br><br>
+        <button onclick="approve(${i})">Approve</button>
+        <button onclick="removeReq(${i})">Delete</button>
+      </div>
+    `;
+  });
+}
+function approve(i){
+  alert("Approved request of " + requests[i].name);
+}
+
+function removeReq(i){
+  requests.splice(i,1);
+  localStorage.setItem("requests", JSON.stringify(requests));
+  load();
+}
+
+function addEvent(){
+  const e = prompt("Enter Event:");
+  if(e){ events.push(e); load(); }
+}
+
+function del(i){
+  events.splice(i,1);
+  load();
+}
+
+load();
+</script>
+
+</body>
+</html>
